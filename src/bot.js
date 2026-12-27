@@ -1,3 +1,4 @@
+const http = require('http');
 const { Telegraf } = require('telegraf');
 const config = require('./config/config');
 const { registerStartHandler } = require('./handlers/start');
@@ -20,6 +21,17 @@ registerContactHandler(bot, userSessions, messageToUserMap);
 bot.catch((err, ctx) => {
   console.error(`Bot xatosi (${ctx.updateType}):`, err);
 });
+
+// Render Free Web Service port talab qilgani uchun kichik server:
+const PORT = process.env.PORT || 3000;
+http
+  .createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Bot ishlayapti!');
+  })
+  .listen(PORT, () => {
+    console.log(`Server ${PORT}-portda ishga tushdi`);
+  });
 
 bot.launch().then(() => {
   console.log('Dev Assistant bot ishga tushdi...');
